@@ -9,7 +9,17 @@ __VERSION: 0.1.0__
 ```bash
 php bakup.phar 
   pack 
-  --source "[YOUR_TARGET]"
-  --destination "[YOUR_DESTINATION]" # Optional
-  --password "[YOUR_PASSWORD]" # Optional
+  --source "[TARGET_DIRECTORY]"
+  --destination "[DESTINATION_DIRECTORY]" # Optional
+  --password "[PASSWORD]" # Optional
+```
+
+### Restore
+
+```bash
+php bakup.phar 
+  pack 
+  --source "[PARTS_PATH]"
+  --destination "[DESTINATION_DIRECTORY]"
+  --password "[PASSWORD]" # Optional
 ```

@@ -1,0 +1,22 @@
+{
+    "name": "jackofblades/bakup",
+    "type": "project",
+    "license": "Apache-2.0",
+    "autoload": {
+        "psr-4": {
+            "Jackofblades\\Bakup\\": "src/"
+        }
+    },
+    "scripts": {
+        "lint": "./vendor/bin/php-cs-fixer check || ./vendor/bin/php-cs-fixer fix"
+    },
+    "authors": [
+        {
+            "name": "4uruanna",
+            "email": "adrien@villalonga.software"
+        }
+    ],
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.94"
+    }
+}
