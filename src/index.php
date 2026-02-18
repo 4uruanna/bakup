@@ -18,6 +18,10 @@ switch (strtolower($command)) {
         command_restore();
         break;
 
+    case "help":
+        command_help();
+        break;
+
     default:
         die("Command not found '" . ($command ?? " ") . "'");
 }
