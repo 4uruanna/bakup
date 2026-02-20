@@ -79,7 +79,7 @@ function command_pack_archive(string $source, ?string $password): string
         $relative_path = str_replace($source, '', $item);
 
         if (is_dir($item)) {
-            $zip_archive->addEmptyDir($item);
+            $zip_archive->addEmptyDir($relative_path);
         } else {
             $zip_archive->addFile($item, $relative_path);
         }
