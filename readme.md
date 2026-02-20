@@ -1,25 +1,33 @@
 # BAKUP
 
-__VERSION: 0.1.0__
+__VERSION: 1.0.0__
 
-## Commands 
+## Usage
 
-### Pack
+    php bakup.phar <command> --[command option key] [command option value]
 
-```bash
-php bakup.phar 
-  pack 
-  --source "[TARGET_DIRECTORY]"
-  --destination "[DESTINATION_DIRECTORY]" # Optional
-  --password "[PASSWORD]" # Optional
-```
+## Available commands
 
-### Restore
+### help
 
-```bash
-php bakup.phar 
-  pack 
-  --source "[PARTS_PATH]"
-  --destination "[DESTINATION_DIRECTORY]"
-  --password "[PASSWORD]" # Optional
-```
+_Show help._
+
+### pack
+
+_Compress and split a given directory._
+
+|        Argument | Require | Description                                            |
+|----------------:|:-------:|:-------------------------------------------------------|
+|      `--source` |   Yes   | Specify the directory to back up                       |
+| `--destination` |   No    | Specify the directory in which to create the backup    |
+|    `--password` |   No    | Protect backup with a password and AES 256 encryption  |
+
+### restore
+
+_Restore a given backup._
+
+|        Argument | Require | Description                                          |
+|----------------:|:-------:|:-----------------------------------------------------|
+|      `--source` |   Yes   | Specify the backup directory                         |
+| `--destination` |   Yes   | Specify the directory in which to restore the backup |
+|    `--password` |   No    | Decrypt the backup using a password                  |
