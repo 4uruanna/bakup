@@ -7,8 +7,10 @@ require_once __DIR__ . "/../Service/CliService.php";
 function command_restore_get_parameters(): array
 {
     $source = CliService::getParameter("--source", false);
+    $source = realpath($source);
 
     $destination = CliService::getParameter("--destination", false);
+    $destination = realpath($destination);
 
     $password = CliService::getParameter("--password");
 
@@ -18,16 +20,12 @@ function command_restore_get_parameters(): array
         die("Source \"$source\" is not a directory.");
     }
 
-    $source = realpath($source);
-
     if (file_exists($destination) === false) {
         die("Destination \"$destination\" could not be found.");
     } elseif (is_dir($destination) === false) {
         die("Destination \"$destination\" is not a directory.");
     }
-
-    $destination = realpath($destination);
-
+    
     if ($password !== null && strlen($password) === 0) {
         die("Password cannot be empty.");
     }

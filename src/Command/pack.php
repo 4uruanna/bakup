@@ -7,10 +7,10 @@ require_once __DIR__ . "/../Service/CliService.php";
 function command_pack_get_parameters(): array
 {
     $source = CliService::getParameter("--source", false);
-
     $destination = CliService::getParameter("--destination");
-
     $password = CliService::getParameter("--password");
+
+    $source = realpath($source);
 
     if (file_exists($source) === false) {
         die("Source \"$source\" could not be found.");
@@ -18,16 +18,14 @@ function command_pack_get_parameters(): array
         die("Source \"$source\" is not a directory.");
     }
 
-    $source = realpath($source);
-
     if ($destination !== null) {
+        $destination = realpath($destination);
+
         if (file_exists($destination) === false) {
             die("Destination \"$destination\" could not be found.");
         } elseif (is_dir($destination) === false) {
             die("Destination \"$destination\" is not a directory.");
         }
-
-        $destination = realpath($destination);
     } else {
         $destination = dirname($source);
     }
